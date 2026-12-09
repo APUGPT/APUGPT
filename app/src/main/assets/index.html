@@ -1,206 +1,623 @@
-<!DOCTYPE html><html lang="en">
+<!DOCTYPE html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ApuGPT</title><style>
-*{box-sizing:border-box}
-body{
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:#0b1020;
-  color:#f5f5f5;
-}
-header{
-  padding:22px 18px;
-  border-bottom:1px solid #293047;
-  color:#e7bd67;
-  font-size:25px;
-  font-weight:bold;
-}
-header small{
-  display:block;
-  color:#aab1c5;
-  font-size:12px;
-  margin-top:5px;
-  font-weight:normal;
-}
-main{
-  max-width:650px;
-  margin:auto;
-  padding:24px 16px 125px;
-}
-h1{font-size:28px;margin-top:20px}
-.gold{color:#e7bd67}
-.subtitle{color:#aab1c5;line-height:1.6}
-.card{
-  background:#151c30;
-  border:1px solid #293047;
-  border-radius:16px;
-  padding:18px;
-  margin-top:18px;
-}
-button{
-  background:#e7bd67;
-  color:#111827;
-  border:0;
-  padding:12px 16px;
-  border-radius:10px;
-  font-weight:bold;
-  cursor:pointer;
-}
-button:disabled{
-  opacity:.6;
-  cursor:wait;
-}
-#chat{
-  white-space:pre-wrap;
-  overflow-wrap:anywhere;
-  line-height:1.6;
-  margin-top:20px;
-}
-form{
-  position:fixed;
-  bottom:0;
-  left:0;
-  right:0;
-  display:flex;
-  gap:8px;
-  padding:12px;
-  background:#0b1020;
-  border-top:1px solid #293047;
-}
-input{
-  flex:1;
-  min-width:0;
-  background:#151c30;
-  color:white;
-  border:1px solid #39435d;
-  border-radius:10px;
-  padding:13px;
-  font-size:15px;
-}
-.note{font-size:12px;color:#9da6bb}
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>ApuGPT Runner</title>
 
-/* Admin Instagram Watermark */
-.admin-watermark{
-position:fixed;
-bottom:76px;
-right:14px;
-z-index:10;
-display:flex;
-align-items:center;
-gap:8px;
-padding:10px 13px;
-border:1px solid #806a3c;
-border-radius:30px;
-background:#151c30;
-color:#e7bd67;
-text-decoration:none;
-font-size:12px;
-box-shadow:0 4px 18px rgba(0,0,0,.35);
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
 }
-.admin-watermark .insta-icon{
-width:25px;
-height:25px;
-border-radius:8px;
-display:flex;
-align-items:center;
-justify-content:center;
-background:#e7bd67;
-color:#0b1020;
-font-size:17px;
-font-weight:bold;
-}
-.admin-watermark strong{display:block;font-size:13px}
-.admin-watermark span{color:#aab1c5}
-.admin-watermark:active{transform:scale(.97)}
-</style></head><body>
-<header>
-  ApuGPT
-  <small>Your AI assistant</small>
-</header><main>
-  <h1>Hello! Welcome to <span class="gold">ApuGPT</span></h1>
-  <p class="subtitle">
-    Your personal assistant for learning, ideas and everyday questions.
-  </p>  <div class="card">
-    <h3 class="gold">What can I help you with?</h3>
-    <p>Ask a question or type a message below to get started.</p>
-    <button type="button" onclick="document.getElementById('message').focus()">
-      Start Chatting
-    </button>
-  </div>  <div id="chat" aria-live="polite"></div>  <p class="note">ApuGPT • AI assistant</p>
-</main><a class="admin-watermark"
-href="https://www.instagram.com/imnot.apurba/"
-target="_blank"
-rel="noopener noreferrer"
-aria-label="Visit Admin Instagram profile">
 
-  <div class="insta-icon">◎</div>
-  <div>
-    <span>ADMIN WATERMARK</span>
-    <strong>@imnot.apuraba ↗</strong>
+body {
+  background: #080d19;
+  color: white;
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+  touch-action: none;
+}
+
+#game {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.screen {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #080d19dd, #10182bee);
+  z-index: 5;
+  padding: 24px;
+  text-align: center;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.logo {
+  font-size: 15px;
+  letter-spacing: 5px;
+  color: #e7bd67;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+h1 {
+  font-size: 38px;
+  color: #f5f5f5;
+  text-shadow: 0 4px 20px #e7bd6770;
+  margin-bottom: 12px;
+}
+
+.subtitle {
+  color: #aab4c5;
+  font-size: 13px;
+  margin-bottom: 35px;
+}
+
+button {
+  border: 0;
+  background: linear-gradient(135deg, #f5d486, #c99738);
+  color: #111827;
+  padding: 15px 40px;
+  border-radius: 14px;
+  font-size: 16px;
+  font-weight: bold;
+  min-width: 180px;
+  box-shadow: 0 8px 25px #e7bd6740;
+  margin: 8px;
+}
+
+button:active {
+  transform: scale(.96);
+}
+
+.info {
+  color: #aab4c5;
+  font-size: 12px;
+  line-height: 2;
+  margin-top: 24px;
+}
+
+#hud {
+  position: fixed;
+  top: 15px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 18px;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.hudbox {
+  background: #080d19bb;
+  border: 1px solid #e7bd6740;
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-size: 13px;
+  color: #e7bd67;
+  min-width: 85px;
+  text-align: center;
+}
+
+.hudbox strong {
+  display: block;
+  color: white;
+  font-size: 18px;
+  margin-top: 4px;
+}
+
+#pause {
+  position: fixed;
+  top: 82px;
+  right: 18px;
+  z-index: 4;
+  min-width: 45px;
+  padding: 10px;
+  border-radius: 10px;
+  margin: 0;
+}
+
+.small {
+  font-size: 12px;
+  color: #aab4c5;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="game"></canvas>
+
+<div id="hud" class="hidden">
+  <div class="hudbox">
+    SCORE
+    <strong id="score">0</strong>
   </div>
-</a><form id="form">
-  <input
-    id="message"
-    placeholder="Type your message..."
-    autocomplete="off"
-    aria-label="Your message"
-  >
-  <button id="send" type="submit">Send</button>
-</form><script>
-const form = document.getElementById('form');
-const input = document.getElementById('message');
-const chat = document.getElementById('chat');
-const sendButton = document.getElementById('send');
+  <div class="hudbox">
+    COINS
+    <strong id="coins">0</strong>
+  </div>
+  <div class="hudbox">
+    BEST
+    <strong id="best">0</strong>
+  </div>
+</div>
 
-// ApuGPT Render backend
-const API_URL = 'https://apugpt.onrender.com/chat';
+<button id="pause" class="hidden" onclick="pauseGame()">Ⅱ</button>
 
-form.addEventListener('submit', async function(e) {
-  e.preventDefault();
+<div id="home" class="screen">
+  <div class="logo">APUGPT ORIGINAL GAME</div>
+  <h1>RUNNER</h1>
+  <div class="subtitle">OFFLINE ENDLESS ADVENTURE</div>
+  <button onclick="startGame()">▶ PLAY NOW</button>
+  <div class="info">
+    SWIPE LEFT / RIGHT TO MOVE<br>
+    SWIPE UP TO JUMP<br>
+    SWIPE DOWN TO SLIDE
+  </div>
+</div>
 
-  const message = input.value.trim();
-  if (!message) return;
+<div id="over" class="screen hidden">
+  <div class="logo">APUGPT RUNNER</div>
+  <h1>GAME OVER</h1>
+  <div class="subtitle">YOUR RUN HAS ENDED</div>
+  <div class="info">
+    SCORE: <span id="finalScore">0</span><br>
+    COINS: <span id="finalCoins">0</span><br>
+    BEST: <span id="finalBest">0</span>
+  </div>
+  <button onclick="startGame()">↻ PLAY AGAIN</button>
+  <button onclick="goHome()" style="background:#263348;color:white;box-shadow:none">
+    HOME
+  </button>
+</div>
 
-  chat.textContent += 'You: ' + message + '\n\n';
-  input.value = '';
-  input.disabled = true;
-  sendButton.disabled = true;
-  sendButton.textContent = 'Wait...';
+<div id="paused" class="screen hidden">
+  <div class="logo">APUGPT RUNNER</div>
+  <h1>PAUSED</h1>
+  <button onclick="resumeGame()">RESUME</button>
+  <button onclick="goHome()" style="background:#263348;color:white;box-shadow:none">
+    HOME
+  </button>
+</div>
 
-  const loading = document.createElement('div');
-  loading.textContent = 'ApuGPT: Thinking...';
-  chat.appendChild(loading);
+<script>
+const canvas = document.getElementById("game");
+const ctx = canvas.getContext("2d");
 
-  try {
-    const response = await fetch(API_URL, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify({ message: message })
-    });
+let W, H, dpr;
 
-    const data = await response.json();
+function resize() {
+  W = innerWidth;
+  H = innerHeight;
+  dpr = Math.min(devicePixelRatio || 1, 2);
 
-    if (!response.ok) {
-      throw new Error(data.error || 'AI request failed.');
-    }
+  canvas.width = W * dpr;
+  canvas.height = H * dpr;
+  canvas.style.width = W + "px";
+  canvas.style.height = H + "px";
 
-    loading.textContent = 'ApuGPT: ' + (data.reply || 'No response received.');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
 
-  } catch (error) {
-    loading.textContent =
-      'ApuGPT: Could not connect to AI. Please try again.\n' +
-      'Details: ' + error.message;
-  } finally {
-    input.disabled = false;
-    sendButton.disabled = false;
-    sendButton.textContent = 'Send';
-    input.focus();
-    window.scrollTo(0, document.body.scrollHeight);
+addEventListener("resize", resize);
+resize();
+
+let running = false;
+let paused = false;
+let score = 0;
+let coins = 0;
+let speed = 0.32;
+let spawnTimer = 0;
+let objects = [];
+let particles = [];
+let lastTime = 0;
+let animationId = 0;
+
+let best = Number(localStorage.getItem("apugptBest") || 0);
+document.getElementById("best").textContent = best;
+
+const player = {
+  lane: 1,
+  xLane: 1,
+  jump: 0,
+  slide: 0,
+  hit: false
+};
+
+function show(id) {
+  ["home","over","paused"].forEach(x =>
+    document.getElementById(x).classList.add("hidden")
+  );
+  if (id) document.getElementById(id).classList.remove("hidden");
+}
+
+function startGame() {
+  cancelAnimationFrame(animationId);
+
+  score = 0;
+  coins = 0;
+  speed = 0.32;
+  spawnTimer = 0;
+  objects = [];
+  particles = [];
+
+  player.lane = 1;
+  player.xLane = 1;
+  player.jump = 0;
+  player.slide = 0;
+  player.hit = false;
+
+  running = true;
+  paused = false;
+
+  show(null);
+  document.getElementById("hud").classList.remove("hidden");
+  document.getElementById("pause").classList.remove("hidden");
+
+  lastTime = performance.now();
+  animationId = requestAnimationFrame(loop);
+}
+
+function goHome() {
+  running = false;
+  paused = false;
+  cancelAnimationFrame(animationId);
+
+  document.getElementById("hud").classList.add("hidden");
+  document.getElementById("pause").classList.add("hidden");
+  show("home");
+  drawBackground();
+}
+
+function pauseGame() {
+  if (!running) return;
+  paused = true;
+  show("paused");
+}
+
+function resumeGame() {
+  paused = false;
+  show(null);
+  lastTime = performance.now();
+  animationId = requestAnimationFrame(loop);
+}
+
+function gameOver() {
+  running = false;
+
+  best = Math.max(best, Math.floor(score));
+  localStorage.setItem("apugptBest", best);
+
+  document.getElementById("finalScore").textContent = Math.floor(score);
+  document.getElementById("finalCoins").textContent = coins;
+  document.getElementById("finalBest").textContent = best;
+  document.getElementById("best").textContent = best;
+
+  document.getElementById("hud").classList.add("hidden");
+  document.getElementById("pause").classList.add("hidden");
+
+  show("over");
+}
+
+function move(dir) {
+  if (!running || paused) return;
+  player.lane = Math.max(0, Math.min(2, player.lane + dir));
+}
+
+function jump() {
+  if (!running || paused || player.jump > 0 || player.slide > 0) return;
+  player.jump = 1;
+}
+
+function slide() {
+  if (!running || paused || player.slide > 0 || player.jump > 0) return;
+  player.slide = 1;
+}
+
+let startX = 0;
+let startY = 0;
+
+canvas.addEventListener("touchstart", e => {
+  const t = e.changedTouches[0];
+  startX = t.clientX;
+  startY = t.clientY;
+}, {passive:true});
+
+canvas.addEventListener("touchend", e => {
+  const t = e.changedTouches[0];
+  const dx = t.clientX - startX;
+  const dy = t.clientY - startY;
+
+  if (Math.max(Math.abs(dx), Math.abs(dy)) < 25) return;
+
+  if (Math.abs(dx) > Math.abs(dy)) {
+    move(dx > 0 ? 1 : -1);
+  } else {
+    if (dy < 0) jump();
+    else slide();
   }
+}, {passive:true});
+
+addEventListener("keydown", e => {
+  if (e.key === "ArrowLeft" || e.key === "a") move(-1);
+  if (e.key === "ArrowRight" || e.key === "d") move(1);
+  if (e.key === "ArrowUp" || e.key === " ") jump();
+  if (e.key === "ArrowDown") slide();
+  if (e.key === "Escape") pauseGame();
 });
-</script></body>
+
+function perspective(z) {
+  return 1 / (1 + z * 2.5);
+}
+
+function trackPoint(lane, z) {
+  const p = perspective(z);
+  const center = W / 2;
+  const width = W * (0.10 + 0.75 * p);
+  const x = center + (lane - 1) * width * 0.31;
+  const y = H * 0.30 + (H * 0.78) * (1 - p);
+
+  return {x,y,p,width};
+}
+
+function drawBackground() {
+  const sky = ctx.createLinearGradient(0,0,0,H);
+  sky.addColorStop(0,"#142b48");
+  sky.addColorStop(.55,"#42627a");
+  sky.addColorStop(1,"#111a25");
+
+  ctx.fillStyle = sky;
+  ctx.fillRect(0,0,W,H);
+
+  ctx.fillStyle = "#e7bd67";
+  ctx.beginPath();
+  ctx.arc(W*.78,H*.15,25,0,Math.PI*2);
+  ctx.fill();
+
+  drawTrack();
+}
+
+function drawTrack() {
+  const topY = H * .30;
+  const bottomY = H * 1.15;
+
+  ctx.fillStyle = "#303a42";
+  ctx.beginPath();
+  ctx.moveTo(W*.40,topY);
+  ctx.lineTo(W*.60,topY);
+  ctx.lineTo(W*1.2,bottomY);
+  ctx.lineTo(-W*.2,bottomY);
+  ctx.closePath();
+  ctx.fill();
+
+  for (let i=0;i<24;i++) {
+    let z = (i/24 + (score*.001)%1);
+    z %= 1;
+    let p = perspective(1-z);
+    let y = topY + (bottomY-topY)*z;
+    let half = W*(.10+.60*z);
+
+    ctx.strokeStyle = "#b7a68c";
+    ctx.lineWidth = 1 + z*5;
+    ctx.beginPath();
+    ctx.moveTo(W/2-half,y);
+    ctx.lineTo(W/2+half,y);
+    ctx.stroke();
+  }
+
+  for (let lane=0;lane<2;lane++) {
+    ctx.strokeStyle = "#b7c0c6";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(W/2+(lane-.5)*W*.065,topY);
+    ctx.lineTo(W/2+(lane-.5)*W*.75,bottomY);
+    ctx.stroke();
+  }
+
+  for (let i=0;i<18;i++) {
+    let z = (i/18 + (score*.0015)%1)%1;
+    let y = topY + (bottomY-topY)*z;
+    let size = 2 + z*10;
+
+    ctx.fillStyle = "#203039";
+    ctx.fillRect(W*.08-size/2,y,size,size*2);
+    ctx.fillRect(W*.92-size/2,y,size,size*2);
+  }
+}
+
+function drawPlayer() {
+  const point = trackPoint(player.xLane,0);
+  const x = point.x;
+  const baseY = H*.79;
+  const jumpHeight = Math.sin(player.jump*Math.PI)*H*.20;
+  const y = baseY - jumpHeight;
+
+  ctx.save();
+  ctx.translate(x,y);
+
+  if (player.slide > 0) {
+    ctx.fillStyle = "#e7bd67";
+    ctx.fillRect(-25, -18, 50, 24);
+    ctx.fillStyle = "#24354b";
+    ctx.fillRect(-20, 2, 40, 9);
+  } else {
+    ctx.fillStyle = "#1c3049";
+    ctx.fillRect(-17,-65,34,45);
+
+    ctx.fillStyle = "#e7bd67";
+    ctx.beginPath();
+    ctx.arc(0,-78,13,0,Math.PI*2);
+    ctx.fill();
+
+    ctx.strokeStyle = "#e7bd67";
+    ctx.lineWidth = 7;
+    ctx.lineCap = "round";
+
+    ctx.beginPath();
+    ctx.moveTo(-10,-55);
+    ctx.lineTo(-20,-28);
+    ctx.moveTo(10,-55);
+    ctx.lineTo(20,-28);
+    ctx.stroke();
+
+    const legSwing = Math.sin(score*.06)*10;
+
+    ctx.strokeStyle = "#101b2d";
+    ctx.lineWidth = 9;
+
+    ctx.beginPath();
+    ctx.moveTo(-8,-20);
+    ctx.lineTo(-10+legSwing,0);
+    ctx.moveTo(8,-20);
+    ctx.lineTo(10-legSwing,0);
+    ctx.stroke();
+  }
+
+  ctx.restore();
+}
+
+function spawnObject() {
+  const lane = Math.floor(Math.random()*3);
+  const r = Math.random();
+
+  let type = r < .42 ? "coin" : r < .72 ? "barrier" : "train";
+
+  objects.push({
+    lane,
+    z: 1,
+    type,
+    taken: false
+  });
+}
+
+function drawObject(o) {
+  const p = trackPoint(o.lane,o.z);
+  const x = p.x;
+  const y = p.y;
+  const s = 12 + p.p*75;
+
+  if (o.type === "coin") {
+    ctx.fillStyle = "#f6ca48";
+    ctx.beginPath();
+    ctx.arc(x,y-s*.35,s*.16,0,Math.PI*2);
+    ctx.fill();
+
+    ctx.strokeStyle = "#fff0a0";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+  }
+
+  if (o.type === "barrier") {
+    ctx.fillStyle = "#c9473f";
+    ctx.fillRect(x-s*.5,y-s*.65,s,s*.65);
+
+    ctx.fillStyle = "#f6d16e";
+    ctx.fillRect(x-s*.5,y-s*.5,s,s*.12);
+  }
+
+  if (o.type === "train") {
+    ctx.fillStyle = "#246b80";
+    ctx.fillRect(x-s*.55,y-s*1.4,s*1.1,s*1.4);
+
+    ctx.fillStyle = "#e7bd67";
+    ctx.fillRect(x-s*.4,y-s*1.25,s*.8,s*.28);
+
+    ctx.fillStyle = "#182d40";
+    ctx.fillRect(x-s*.4,y-s*.8,s*.8,s*.4);
+  }
+}
+
+function update(dt) {
+  score += dt * speed * 100;
+  speed = Math.min(.32 + score*.00002,.85);
+
+  player.xLane += (player.lane-player.xLane)*Math.min(1,dt*.015);
+
+  if (player.jump > 0) {
+    player.jump += dt*.003;
+    if (player.jump >= 1) player.jump = 0;
+  }
+
+  if (player.slide > 0) {
+    player.slide += dt*.003;
+    if (player.slide >= 1) player.slide = 0;
+  }
+
+  spawnTimer += dt;
+
+  if (spawnTimer > 1050 / (speed/.32)) {
+    spawnObject();
+    spawnTimer = 0;
+  }
+
+  objects.forEach(o => {
+    o.z -= speed*dt*.00035;
+
+    if (o.z < .08 && !o.taken && o.lane === player.lane) {
+      if (o.type === "coin") {
+        coins++;
+        o.taken = true;
+      } else if (o.z < .045) {
+        if (o.type === "barrier" && player.jump > .05) {
+          o.taken = true;
+        } else if (o.type === "train" && player.jump > .05) {
+          o.taken = true;
+        } else if (o.type === "barrier" && player.slide > .05) {
+          o.taken = true;
+        } else {
+          gameOver();
+        }
+      }
+    }
+  });
+
+  objects = objects.filter(o => o.z > 0 && !o.taken);
+
+  document.getElementById("score").textContent = Math.floor(score);
+  document.getElementById("coins").textContent = coins;
+}
+
+function render() {
+  drawBackground();
+
+  const sorted = [...objects].sort((a,b)=>b.z-a.z);
+  sorted.forEach(drawObject);
+
+  drawPlayer();
+}
+
+function loop(time) {
+  if (!running || paused) return;
+
+  const dt = Math.min(time-lastTime,40);
+  lastTime = time;
+
+  update(dt);
+  render();
+
+  if (running) {
+    animationId = requestAnimationFrame(loop);
+  }
+}
+
+drawBackground();
+</script>
+
+</body>
 </html>
