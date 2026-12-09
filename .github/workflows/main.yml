@@ -1,15 +1,14 @@
 name: Build ApuGPT APK
 
-on:
+'on':
 workflow_dispatch:
 
 jobs:
 build:
 runs-on: ubuntu-latest
-
 steps:
-  - name: Checkout code
-    uses: actions/checkout@v5
+- name: Checkout code
+uses: actions/checkout@v5
 
   - name: Set up Java
     uses: actions/setup-java@v5
@@ -32,11 +31,9 @@ steps:
           exit 0
         fi
         if [ "$attempt" -lt 3 ]; then
-          echo "Waiting before retry..."
           sleep $((attempt * 30))
         fi
       done
-      echo "Build failed after 3 attempts."
       exit 1
 
   - name: Upload APK
