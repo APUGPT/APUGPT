@@ -1,6 +1,6 @@
 name: Build ApuGPT APK
 
-'on':
+on:
 workflow_dispatch:
 
 jobs:
@@ -25,21 +25,17 @@ steps:
   - name: Build Android APK with Retry
     shell: bash
     run: |
-      for attempt in 1 2 3
-      do
+      for attempt in 1 2 3; do
         echo "Build attempt $attempt of 3"
-
         if gradle assembleDebug; then
           echo "Build successful!"
           exit 0
         fi
-
         if [ "$attempt" -lt 3 ]; then
-          echo "Build failed. Waiting before retry..."
+          echo "Waiting before retry..."
           sleep $((attempt * 30))
         fi
       done
-
       echo "Build failed after 3 attempts."
       exit 1
 
